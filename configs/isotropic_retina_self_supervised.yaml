@@ -1,0 +1,49 @@
+experiment_name: isotropic_retina_self_supervised_axial
+dataset:
+  name: Isotropic_Retina
+  condition: aniso_10p2x_selfsup
+  source_doi: "10.17617/3.FDFZOF"
+  voxel_size_nm: [195.0, 195.0, 2000.0]
+  axial_anisotropy_ratio: 10.256
+  psf_shape: [15, 11, 11]
+  psf_sigma_z: 4.2
+  psf_sigma_xy: 0.9
+  crop_zyx: [32, 256, 256]
+  samples_per_volume: 16
+  allow_z_flip: false
+
+model:
+  preset: base
+  self_supervised_axial: true
+  spatial_fold: false
+  grad_checkpointing: false
+  use_z_film: true
+  use_axial_attn: true
+  use_axial_ms_conv: true
+  use_fno_3d: true
+  use_residual_flow: true
+  use_otf_projection: true
+  foundation_prior_fusion: false
+  flow_prediction_type: r1
+  flow_prior_std: 0.35
+
+training:
+  seeds: [20261210]
+  self_supervised_mode: lateral_to_axial_otf_projection
+  epochs: 10
+  stage2_flow_epochs: 3
+  batch_size: 1
+  target_effective_batch: 1
+  base_lr: 3.0e-4
+  max_lr: 1.0e-3
+  weight_decay: 1.0e-4
+  amp_dtype: bfloat16
+  max_grad_norm: 1.0
+
+inference:
+  num_steps: 4
+  num_trajectories: 8
+  otf_lam: 0.2
+  poisson_gate: true
+  traj_batch_size: 2
+  gt_free_metrics: [squirrel_rsp, squirrel_rsp_bin4, axial_grad_rms, xy_self_frc]

@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use AxialFlow-3D in your research, please cite the following publication."
+title: "Physics-guided volumetric restoration overcomes axial truncation and flags hallucinations in fluorescence microscopy"
+type: software
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/Arnold0824/AxialFlow-3D"
+authors:
+  - family-names: Li
+    given-names: Runlin
+    orcid: "https://orcid.org/0009-0009-3526-3728"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu 641423, Sichuan, China"
+  - family-names: Liu
+    given-names: Rui
+    orcid: "https://orcid.org/0009-0008-3221-5141"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu 641423, Sichuan, China"
+  - family-names: Yin
+    given-names: Mingxu
+    orcid: "https://orcid.org/0009-0004-0391-9773"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu 641423, Sichuan, China"
+  - family-names: Peng
+    given-names: Qin
+    orcid: "https://orcid.org/0009-0006-3057-1279"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu 641423, Sichuan, China"
+  - family-names: Wen
+    given-names: Qiang
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu 641423, Sichuan, China"
+keywords:
+  - 3D fluorescence microscopy
+  - optical transfer function
+  - residual flow matching
+  - volumetric image restoration
+  - uncertainty quantification
+  - foundation models
+preferred-citation:
+  type: generic
+  title: "Physics-guided volumetric restoration overcomes axial truncation and flags hallucinations in fluorescence microscopy"
+  year: 2026
+  notes: "Accompanying manuscript under review."
+  authors:
+    - family-names: Li
+      given-names: Runlin
+    - family-names: Liu
+      given-names: Rui
+    - family-names: Yin
+      given-names: Mingxu
+    - family-names: Peng
+      given-names: Qin
+    - family-names: Wen
+      given-names: Qiang

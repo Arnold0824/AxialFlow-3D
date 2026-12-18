@@ -1,0 +1,52 @@
+experiment_name: planaria_c3_full_axial_spatial_fold
+dataset:
+  name: Denoising_Planaria
+  condition: C3
+  dose_transfer_conditions: [C1, C2, C3]
+  source_doi: "10.17617/3.FDFZOF"
+  voxel_size_nm: [100.0, 100.0, 300.0]
+  psf_shape: [11, 11, 11]
+  psf_sigma_z: 2.2
+  psf_sigma_xy: 1.0
+  crop_zyx: [64, 512, 512]
+  samples_per_volume: 4
+  train_fg_prob: 0.75
+  allow_z_flip: false
+
+model:
+  preset: base
+  spatial_fold: true
+  grad_checkpointing: true
+  use_z_film: true
+  use_axial_attn: true
+  use_axial_ms_conv: true
+  use_fno_3d: true
+  use_residual_flow: true
+  use_otf_projection: true
+  foundation_prior_fusion: false
+  flow_prediction_type: r1
+  flow_prior_std: 0.35
+
+training:
+  seeds: [20261210, 20261211, 20261212]
+  epochs: 10
+  stage2_flow_epochs: 4
+  batch_size: 1
+  target_effective_batch: 2
+  base_lr: 3.0e-4
+  scale_lr_with_effective_batch: false
+  max_lr: 1.0e-3
+  weight_decay: 1.0e-4
+  skip_lr_mult: 3.0
+  val_pearson_floor: 0.20
+  val_pearson_penalty: 10.0
+  amp_dtype: bfloat16
+  max_grad_norm: 1.0
+
+inference:
+  num_steps: 4
+  num_trajectories: 8
+  otf_lam: 0.2
+  poisson_gate: true
+  traj_batch_size: 1
+  uq_calibration_objective: nll

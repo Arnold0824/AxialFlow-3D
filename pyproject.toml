@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axialflow3d"
+version = "1.0.0"
+description = "Full-Axial 3D Physics-Guided Residual Flow Matching for Volumetric Fluorescence Microscopy Restoration and Uncertainty Quantification"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Runlin Li" },
+    { name = "Rui Liu" },
+    { name = "Mingxu Yin" },
+    { name = "Qin Peng" },
+    { name = "Qiang Wen" },
+]
+keywords = [
+    "fluorescence-microscopy",
+    "3d-restoration",
+    "flow-matching",
+    "optical-transfer-function",
+    "uncertainty-quantification",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Arnold0824/AxialFlow-3D"
+Repository = "https://github.com/Arnold0824/AxialFlow-3D"
+
+[tool.setuptools.packages.find]
+include = ["axialflow3d*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

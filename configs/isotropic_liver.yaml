@@ -1,0 +1,48 @@
+experiment_name: isotropic_liver_8x
+dataset:
+  name: Isotropic_Liver
+  condition: aniso_8x
+  source_doi: "10.17617/3.FDFZOF"
+  voxel_size_nm: [100.0, 100.0, 100.0]
+  psf_shape: [15, 11, 11]
+  psf_sigma_z: 3.6
+  psf_sigma_xy: 0.9
+  crop_zyx: [64, 256, 256]
+  samples_per_volume: 64
+  train_fg_prob: 0.75
+  allow_z_flip: false
+
+model:
+  preset: base
+  spatial_fold: false
+  grad_checkpointing: false
+  use_z_film: true
+  use_axial_attn: true
+  use_axial_ms_conv: true
+  use_fno_3d: true
+  use_residual_flow: true
+  use_otf_projection: true
+  foundation_prior_fusion: false
+  flow_prediction_type: r1
+  flow_prior_std: 0.35
+
+training:
+  seeds: [20261210, 20261211, 20261212]
+  epochs: 15
+  stage2_flow_epochs: 4
+  batch_size: 1
+  target_effective_batch: 1
+  base_lr: 3.0e-4
+  max_lr: 1.0e-3
+  weight_decay: 1.0e-4
+  skip_lr_mult: 10.0
+  amp_dtype: bfloat16
+  max_grad_norm: 1.0
+
+inference:
+  num_steps: 4
+  num_trajectories: 8
+  otf_lam: 0.2
+  poisson_gate: true
+  traj_batch_size: 4
+  uq_calibration_objective: nll

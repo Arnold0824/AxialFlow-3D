@@ -1,0 +1,51 @@
+experiment_name: biotisr_3d_sim_2x_sr
+dataset:
+  name: BioTISR_MT_3D
+  condition: WF_L1
+  zero_shot_ood_datasets: [BioTISR_Mito_3D, BioTISR_Factin_3D]
+  source_doi: "10.5281/zenodo.13924483"
+  voxel_size_nm: [31.3, 31.3, 125.0]
+  psf_shape: [9, 11, 11]
+  psf_sigma_z: 1.8
+  psf_sigma_xy: 1.1
+  lateral_sr_factor: 2
+  crop_zyx: [16, 256, 256]
+  target_zyx: [16, 512, 512]
+  samples_per_volume: 4
+  train_fg_prob: 0.75
+  allow_z_flip: false
+
+model:
+  preset: base
+  spatial_fold: false
+  grad_checkpointing: false
+  use_z_film: true
+  use_axial_attn: true
+  use_axial_ms_conv: true
+  use_fno_3d: true
+  use_residual_flow: true
+  use_otf_projection: true
+  foundation_prior_fusion: false
+  flow_prediction_type: r1
+  flow_prior_std: 0.35
+
+training:
+  seeds: [20261210, 20261211, 20261212]
+  epochs: 10
+  stage2_flow_epochs: 4
+  batch_size: 1
+  target_effective_batch: 1
+  base_lr: 3.0e-4
+  max_lr: 1.0e-3
+  weight_decay: 1.0e-4
+  skip_lr_mult: 10.0
+  amp_dtype: bfloat16
+  max_grad_norm: 1.0
+
+inference:
+  num_steps: 4
+  num_trajectories: 8
+  otf_lam: 0.2
+  poisson_gate: true
+  traj_batch_size: 2
+  uq_calibration_objective: nll

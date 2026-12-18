@@ -1,0 +1,39 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model checkpoints & large data artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.tif
+*.tiff
+*.mrc
+*.tar
+*.tar.gz
+*.zip
+/data/
+/outputs/
+/runs/
+/checkpoints/
+
+# Environment & OS metadata
+.venv/
+venv/
+.env
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.tmp
